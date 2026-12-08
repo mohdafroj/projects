@@ -25,6 +25,7 @@ def get_application() -> FastAPI:
     if settings.BACKEND_CORS_ORIGINS:
         _app.add_middleware(
             CORSMiddleware,
+            allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
             allow_origins=[str(origin) for origin in settings.BACKEND_CORS_ORIGINS],
             allow_credentials=True,
             allow_methods=["*"],
