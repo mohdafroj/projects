@@ -19,6 +19,9 @@ def get_application() -> FastAPI:
     _app = FastAPI(
         title=settings.PROJECT_NAME,
         debug=settings.DEBUG,
+        docs_url=None if settings.ENVIRONMENT == "production" else "/docs",
+        redoc_url=None if settings.ENVIRONMENT == "production" else "/redoc",
+        openapi_url=None if settings.ENVIRONMENT == "production" else "/openapi.json",
     )
 
     # Set all CORS enabled origins
