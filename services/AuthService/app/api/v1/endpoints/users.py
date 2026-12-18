@@ -52,6 +52,20 @@ async def create_user(
         data=user
     )
 
+@router.get("/me", response_model=IResponse[UserResponse])
+async def get_user_me(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+) -> Any:
+    """
+    Get own profile. Available to all authenticated users.
+    """
+    return IResponse(
+        success=True,
+        message="Profile retrieved successfully",
+        data=current_user
+    )
+
 @router.patch("/me", response_model=IResponse[UserResponse])
 async def update_user_me(
     update_data: UserUpdate,
