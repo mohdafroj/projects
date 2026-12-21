@@ -190,7 +190,6 @@ async def refresh_token(
     auth_service = AuthService(db)
     ip_address = request.client.host
     user_agent = request.headers.get("user-agent")
-    
     token = await auth_service.refresh_token(
         token_to_use,
         ip_address=ip_address,
