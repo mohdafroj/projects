@@ -1,13 +1,20 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { AppLayout } from "@/components/layouts/app-layout";
 import { ProtectedRoute } from "@/features/auth/components/protected-route";
+import { PublicRoute } from "@/features/auth/components/public-route";
 import { SignInPage } from "@/features/auth/pages/sign-in-page";
 import { DashboardPage } from "@/features/dashboard/pages/dashboard-page";
 import { EmployeesPage } from "@/features/employees/pages/employees-page";
 import { PlaceholderPage } from "@/components/common/placeholder-page";
 
 export const router = createBrowserRouter([
-    { path: "/login", element: <SignInPage /> },
+    {
+        path: "/login",
+        element: <PublicRoute />,
+        children: [
+            { path: "/login", element: <SignInPage /> },
+        ],
+    },
     {
         path: "/",
         element: <ProtectedRoute><AppLayout /></ProtectedRoute>,

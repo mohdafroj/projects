@@ -1,7 +1,7 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 import { Bell, Building2, ChevronDown, LayoutDashboard, Users, Network, ShieldCheck, ChartNoAxesCombined, Settings, LogOut, Menu } from "lucide-react";
-import { useAppDispatch, useAppSelector } from "@/app/hooks";
-import { clearSession } from "@/features/auth/slices/auth-slice";
+import { useAppSelector } from "@/app/hooks";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useState } from "react";
 
 const navigation = [
@@ -14,16 +14,9 @@ const navigation = [
 ];
 
 export function AppLayout() {
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
-  const user = useAppSelector((state) => state.auth.user);
+  const user = useAppSelector((state) => state.auth);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  function signOut() {
-    dispatch(clearSession());
-    navigate("/login");
-  }
-
+  const { doLogout } = useAuth();
   return (
     <div className="min-h-screen bg-slate-50">
       {mobileOpen && <button aria-label="Close navigation" className="fixed inset-0 z-30 bg-slate-950/40 lg:hidden" onClick={() => setMobileOpen(false)} />}
@@ -54,9 +47,9 @@ export function AppLayout() {
             <button aria-label="Notifications" className="relative rounded-lg p-2 text-slate-500 hover:bg-slate-100"><Bell size={19} /><span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-blue-600 ring-2 ring-white" /></button>
             <div className="hidden h-8 w-px bg-slate-200 sm:block" />
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700">{user?.fullName.split(" ").map((part) => part[0]).slice(0, 2).join("") ?? "U"}</div>
-              <div className="hidden sm:block"><p className="text-sm font-medium">{user?.fullName}</p><p className="text-xs text-slate-500">{user?.roles[0] ?? "User"}</p></div>
-              <button aria-label="Sign out" title="Sign out" onClick={signOut} className="ml-1 rounded-md p-2 text-slate-500 hover:bg-slate-100"><LogOut size={17} /></button>
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700">{user?.full_name?.split(" ").map((part) => part[0]).slice(0, 2).join("") ?? "U"}</div>
+              <div className="hidden sm:block"><p className="text-sm font-medium">{user?.full_name}</p><p className="text-xs text-slate-500">{user?.roles?.[0] ?? "User"}</p></div>
+              <button aria-label="Sign out" title="Sign out" onClick={doLogout} className="ml-1 rounded-md p-2 text-slate-500 hover:bg-slate-100"><LogOut size={17} /></button>
               <ChevronDown size={14} className="hidden text-slate-400 sm:block" />
             </div>
           </div>

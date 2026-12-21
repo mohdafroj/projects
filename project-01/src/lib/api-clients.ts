@@ -32,9 +32,13 @@ const responseInterceptor = {
       !originalRequest.url?.includes("/auth/refresh")
     ) {
       originalRequest._retry = true;
-
       try {
-        const response = await AuthClient.post("/auth/refresh");
+        const csrf_token = document.cookie
+          .split("; ")
+          .find(row => row.startsWith(`csrf_token=`));
+        const x_csrf_token = csrf_token?.split('csrf_token=')?.[1] || null;
+        if (!x_csrf_token) return Promise.reject(error);
+        const response = await AuthClient.post("/auth/refresh", {}, { headers: { 'X-CSRF-Token': x_csrf_token } });
 
         const newToken = response.data.access_token;
 
@@ -46,10 +50,6 @@ const responseInterceptor = {
 
       } catch (refreshError) {
         setAccessToken(null);
-
-        // Redirect to login
-        window.location.href = "/login";
-
         return Promise.reject(refreshError);
       }
     }

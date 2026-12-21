@@ -1,8 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
+import appSlice from "./app-slice";
 import authReducer from "@/features/auth/slices/auth-slice";
 
 export const store = configureStore({
-    reducer: { auth: authReducer },
+    reducer: { app: appSlice, auth: authReducer },
     middleware: (getDefaultMiddleware) => getDefaultMiddleware(),
 });
 

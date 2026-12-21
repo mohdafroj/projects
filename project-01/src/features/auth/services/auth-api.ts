@@ -33,7 +33,7 @@ export async function loginRequest(payload: LoginPayload) {
 
 export async function profileRequest() {
   try {
-    const response = await AuthClient.get<LoginResponse>("/users/me");
+    const response = await AuthClient.get<User>("/users/me");
     return response.data;
   } catch (error) {
     if (isAxiosError(error) && error.response) {
@@ -45,5 +45,9 @@ export async function profileRequest() {
 }
 
 export async function logoutRequest() {
-  return await AuthClient.post<APIResponse>("/auth/logout");
+  const csrf_token = document.cookie
+    .split("; ")
+    .find(row => row.startsWith(`csrf_token=`));
+  const x_csrf_token = csrf_token?.split('csrf_token=')?.[1] || null;
+  return await AuthClient.post<APIResponse>("/auth/logout", {}, { headers: { 'X-CSRF-Token': x_csrf_token } });
 }

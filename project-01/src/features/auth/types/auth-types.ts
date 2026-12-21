@@ -1,7 +1,9 @@
 export interface User {
   id: string;
-  fullName: string;
+  full_name: string;
   email: string;
-  roles: string[];
-  permissions: string[];
+  roles?: string[];
+  permissions?: string[]
+  // Additional dynamic properties
+  [key: string]: unknown;
 }

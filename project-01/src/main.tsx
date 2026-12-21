@@ -6,13 +6,16 @@ import { RouterProvider } from "react-router-dom";
 import { store } from "@/app/store";
 import { queryClient } from "@/lib/query-client";
 import { router } from "@/app/router/app-router";
+import { AuthProvider } from '@/features/auth/context/auth-context';
 import './index.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
+        <AuthProvider>
+          <RouterProvider router={router} />
+        </AuthProvider>
       </QueryClientProvider>
     </Provider>
   </StrictMode>

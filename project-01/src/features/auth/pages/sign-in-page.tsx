@@ -1,16 +1,13 @@
 import { useState, useEffect, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
 import { Building2, LockKeyhole, RefreshCw } from "lucide-react";
-import { useAppDispatch } from "@/app/hooks";
-import { setSession } from "@/features/auth/slices/auth-slice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { captchaRequest, CaptchaResponse, LoginPayload, loginRequest, profileRequest } from "../services/auth-api";
+import { captchaRequest, CaptchaResponse, LoginPayload, loginRequest } from "../services/auth-api";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 
 // Demo-only credentials. Replace with loginRequest() and your FastAPI contract.
 export function SignInPage() {
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+  const { checkAuth } = useAuth();
   const [formData, setFormData] = useState<LoginPayload>({ username: "admin", password: "admin123", captcha_id: "", captcha_code: "" });
   const [captchaData, setCaptchaData] = useState<CaptchaResponse>({ img: "", id: "" });
   const [isLoadingCaptcha, setIsLoadingCaptcha] = useState(false);
@@ -34,29 +31,6 @@ export function SignInPage() {
     return true;
   };
 
-  const handleMyProfile = () => {
-    setIsLoggingIn(true);
-    profileRequest().then((data) => {
-      console.log("Profile data:", data);
-      return;
-      dispatch(setSession({
-        accessToken: null,
-        user: {
-          id: "usr_demo_001",
-          fullName: "Alex Morgan",
-          email: "admin@example.com",
-          roles: ["Administrator"],
-          permissions: ["dashboard:read", "employees:read", "employees:write"],
-        },
-      }));
-      navigate("/dashboard");
-    }).catch((error) => {
-      setError(error.message || "Login failed.");
-    }).finally(() => {
-      setIsLoggingIn(false);
-    });
-  };
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     setError("");
     event.preventDefault();
@@ -76,8 +50,7 @@ export function SignInPage() {
     setIsLoggingIn(true);
     // Implement your actual login logic here, e.g., call loginRequest(formData) and handle the response.
     loginRequest(formData).then((data) => {
-      console.log("Login successful:", data);
-      handleMyProfile();
+      checkAuth();
     }).catch((error) => {
       setError(error.message || "Login failed.");
     }).finally(() => {
