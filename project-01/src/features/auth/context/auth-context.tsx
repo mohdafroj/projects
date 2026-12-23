@@ -12,6 +12,7 @@ import { profileRequest, logoutRequest } from "../services/auth-api";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import type { User } from "../types/auth-types";
 import { clearSession, setSession } from "../slices/auth-slice";
+import InitialLoader from "@/components/common/initial-loader";
 
 interface AuthContextType {
     user: User | null;
@@ -57,6 +58,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         hasCheckedAuth.current = true;
         checkAuth();
     }, [checkAuth]);
+
+    if (isLoading) {
+        return <InitialLoader />
+    }
 
     return (
         <AuthContext.Provider

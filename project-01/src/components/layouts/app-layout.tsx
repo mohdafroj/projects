@@ -3,15 +3,14 @@ import { Bell, Building2, ChevronDown, LayoutDashboard, Users, Network, ShieldCh
 import { useAppSelector } from "@/app/hooks";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useState } from "react";
-
+import { PageEndponts } from "@/constants/page-endpoints";
 const navigation = [
-  { label: "Overview", to: "/dashboard", icon: LayoutDashboard },
-  { label: "Users", to: "/users", icon: Users },
-  { label: "Employees", to: "/employees", icon: Users },
-  { label: "Departments", to: "/departments", icon: Network },
-  { label: "Roles & Permissions", to: "/roles", icon: ShieldCheck },
-  { label: "Reports", to: "/reports", icon: ChartNoAxesCombined },
-  { label: "Settings", to: "/settings", icon: Settings },
+  { label: "Overview", to: PageEndponts.DASHBOARD_URL, icon: LayoutDashboard },
+  { label: "Users", to: PageEndponts.USERS_URL, icon: Users },
+  { label: "Departments", to: PageEndponts.DEPARTMENTS_URL, icon: Network },
+  { label: "Roles & Permissions", to: PageEndponts.ROLES_URL, icon: ShieldCheck },
+  { label: "Reports", to: PageEndponts.REPORTS_URL, icon: ChartNoAxesCombined },
+  { label: "Settings", to: PageEndponts.SETTINGS_URL, icon: Settings },
 ];
 
 export function AppLayout() {
@@ -55,7 +54,7 @@ export function AppLayout() {
             </div>
           </div>
         </header>
-        <main className="mx-auto max-w-[1600px] p-4 sm:p-6 lg:p-8"><Outlet /></main>
+        <main className="mx-auto max-w-[1600px] p-2"><Outlet /></main>
       </div>
     </div>
   );
