@@ -58,3 +58,9 @@ class UserResponse(UserBase):
     is_super_admin: bool
     
     model_config = ConfigDict(from_attributes=True)
+
+class UserListResponse(BaseModel):
+    items: List[UserResponse]
+    total: int
+    skip: int
+    limit: int

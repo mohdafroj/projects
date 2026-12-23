@@ -7,11 +7,11 @@ import { Card } from "@/components/ui/card";
 import type { Employee } from "@/features/employees/employee-types";
 
 const demoEmployees: Employee[] = [
-  { id:"1", employeeCode:"EMP-1001", fullName:"Priya Sharma", email:"priya.sharma@example.com", department:"Engineering", designation:"Senior Developer", status:"Active" },
-  { id:"2", employeeCode:"EMP-1002", fullName:"Rahul Verma", email:"rahul.verma@example.com", department:"Finance", designation:"Finance Analyst", status:"On leave" },
-  { id:"3", employeeCode:"EMP-1003", fullName:"Ananya Singh", email:"ananya.singh@example.com", department:"Human Resources", designation:"HR Manager", status:"Active" },
-  { id:"4", employeeCode:"EMP-1004", fullName:"Arjun Mehta", email:"arjun.mehta@example.com", department:"Operations", designation:"Operations Lead", status:"Active" },
-  { id:"5", employeeCode:"EMP-1005", fullName:"Neha Kapoor", email:"neha.kapoor@example.com", department:"Engineering", designation:"QA Engineer", status:"Inactive" },
+  { id: "1", employeeCode: "EMP-1001", fullName: "Priya Sharma", email: "priya.sharma@example.com", department: "Engineering", designation: "Senior Developer", status: "Active" },
+  { id: "2", employeeCode: "EMP-1002", fullName: "Rahul Verma", email: "rahul.verma@example.com", department: "Finance", designation: "Finance Analyst", status: "On leave" },
+  { id: "3", employeeCode: "EMP-1003", fullName: "Ananya Singh", email: "ananya.singh@example.com", department: "Human Resources", designation: "HR Manager", status: "Active" },
+  { id: "4", employeeCode: "EMP-1004", fullName: "Arjun Mehta", email: "arjun.mehta@example.com", department: "Operations", designation: "Operations Lead", status: "Active" },
+  { id: "5", employeeCode: "EMP-1005", fullName: "Neha Kapoor", email: "neha.kapoor@example.com", department: "Engineering", designation: "QA Engineer", status: "Inactive" },
 ];
 
 export function EmployeesPage() {
@@ -30,7 +30,7 @@ export function EmployeesPage() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr>{["Employee","Employee ID","Department","Designation","Status"].map((heading) => <th key={heading} className="px-5 py-3 font-semibold">{heading}</th>)}</tr></thead>
+            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr>{["Employee", "Employee ID", "Department", "Designation", "Status"].map((heading) => <th key={heading} className="px-5 py-3 font-semibold">{heading}</th>)}</tr></thead>
             <tbody className="divide-y">
               {filtered.map((employee) => <tr key={employee.id} className="hover:bg-slate-50/80">
                 <td className="px-5 py-4"><p className="font-medium text-slate-900">{employee.fullName}</p><p className="mt-0.5 text-xs text-slate-500">{employee.email}</p></td>

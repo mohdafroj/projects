@@ -6,6 +6,7 @@ import { useState } from "react";
 
 const navigation = [
   { label: "Overview", to: "/dashboard", icon: LayoutDashboard },
+  { label: "Users", to: "/users", icon: Users },
   { label: "Employees", to: "/employees", icon: Users },
   { label: "Departments", to: "/departments", icon: Network },
   { label: "Roles & Permissions", to: "/roles", icon: ShieldCheck },

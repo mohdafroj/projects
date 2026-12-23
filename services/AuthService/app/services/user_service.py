@@ -113,8 +113,23 @@ class UserService:
         
         return await self.user_repo.update(user)
 
-    async def list_users(self, skip: int = 0, limit: int = 100) -> List[User]:
-        return await self.user_repo.list(skip=skip, limit=limit)
+    async def list_users(
+            self, 
+            skip: int = 0, 
+            limit: int = 10,
+            search: Optional[str] = None,
+            is_active: Optional[bool] = None,
+            sort_by: str = "created_at",
+            sort_order: str = "desc"
+            ) -> User :
+        return await self.user_repo.list(
+                skip=skip, 
+                limit=limit,
+                search=search,
+                is_active=is_active,
+                sort_by=sort_by,
+                sort_order=sort_order
+            )
 
     async def delete_user(self, user: User) -> User:
         return await self.user_repo.soft_delete(user)

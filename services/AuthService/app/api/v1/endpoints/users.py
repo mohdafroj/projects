@@ -1,9 +1,9 @@
-from typing import Any, List
+from typing import Any, List, Optional
 from uuid import UUID
 from fastapi import APIRouter, Depends, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.session import get_db
-from app.schemas.user import UserCreate, UserResponse, UserUpdate, UserCreateAdmin
+from app.schemas.user import UserCreate, UserResponse, UserUpdate, UserCreateAdmin, UserListResponse
 from app.schemas.response import IResponse
 from app.services.user_service import UserService
 from app.api.dependencies.auth import (
@@ -107,11 +107,15 @@ async def update_user(
         data=user
     )
 
-@router.get("/", response_model=IResponse[List[UserResponse]])
+@router.get("/", response_model=IResponse[UserListResponse])
 async def list_users(
     db: AsyncSession = Depends(get_db),
-    skip: int = Query(0, ge=0),
+    page: int = Query(1, ge=1),
     limit: int = Query(10, ge=1, le=100),
+    search: Optional[str] = None,
+    is_active: Optional[bool] = None,
+    sort_by: str = "created_at",
+    sort_order: str = "desc",
     current_user: User = Depends(require_permission("user:view"))
 ) -> Any:
     """
@@ -119,7 +123,11 @@ async def list_users(
     Requires 'user:view' permission or Super Admin status.
     """
     user_service = UserService(db)
-    users = await user_service.list_users(skip=skip, limit=limit)
+    skip = (page - 1) * limit
+    users = await user_service.list_users(skip=skip, limit=limit, search=search,
+        is_active=is_active,
+        sort_by=sort_by,
+        sort_order=sort_order)
     return IResponse(
         success=True,
         message="Users retrieved successfully",

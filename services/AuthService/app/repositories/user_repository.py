@@ -1,5 +1,5 @@
 from typing import Optional, List
-from sqlalchemy import select
+from sqlalchemy import select, asc, desc, func
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.user import User, Role
 
@@ -37,10 +37,56 @@ class UserRepository:
         await self.db.flush()
         return user
 
-    async def list(self, skip: int = 0, limit: int = 100) -> List[User]:
-        query = select(User).where(User.is_deleted == False).offset(skip).limit(limit)
+    async def list(
+            self, 
+            skip: int = 0, 
+            limit: int = 10,
+            search: Optional[str] = None,
+            is_active: Optional[bool] = None,
+            sort_by: str = "created_at",
+            sort_order: str = "desc",
+        ) -> User:        
+        query = select(User).where(User.is_deleted == False)
+
+        # Filters
+        if search:
+            query = query.where(
+                User.full_name.ilike(f"%{search}%") |
+                User.email.ilike(f"%{search}%")
+            )
+
+        if is_active is not None:
+            query = query.where(User.is_active == is_active)
+
+        # Total count before pagination
+        count_query = select(func.count()).select_from(
+            query.order_by(None).subquery()
+        )
+
+        total_result = await self.db.execute(count_query)
+        total = total_result.scalar_one()
+
+        # Sorting
+        allowed_sort_fields = {
+            "full_name": User.full_name,
+            "email": User.email,
+            "created_at": User.created_at,
+        }
+        sort_column = allowed_sort_fields.get(sort_by, User.created_at)
+        if sort_order.lower() == "asc":
+            query = query.order_by(asc(sort_column))
+        else:
+            query = query.order_by(desc(sort_column))
+    
+        # Pagination
+        query = query.offset(skip).limit(limit)
         result = await self.db.execute(query)
-        return result.scalars().all()
+        return {
+            "items": result.scalars().all(),
+            "total": total,
+            "skip": skip,
+            "limit": limit,
+        }
 
     async def soft_delete(self, user: User) -> User:
         from datetime import datetime, timezone
