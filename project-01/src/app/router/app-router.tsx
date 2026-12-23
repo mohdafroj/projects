@@ -29,9 +29,15 @@ const EmployeesPage = lazy(() =>
     }))
 );
 
-const UserListPage = lazy(() =>
-    import("@/features/users/pages/user-list-page").then(m => ({
-        default: m.UserListPage
+const UsersPage = lazy(() =>
+    import("@/features/users/pages/users-page").then(m => ({
+        default: m.UsersPage
+    }))
+);
+
+const RolesPage = lazy(() =>
+    import("@/features/roles/pages/roles-page").then(m => ({
+        default: m.RolesPage
     }))
 );
 
@@ -79,7 +85,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: PageEndponts.USERS_URL,
-                element: withSuspense(<UserListPage />)
+                element: withSuspense(<UsersPage />)
             },
             {
                 path: "employees",
@@ -96,12 +102,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: PageEndponts.ROLES_URL,
-                element: withSuspense(
-                    <PlaceholderPage
-                        title="Roles & Permissions"
-                        description="Configure roles and access policies."
-                    />
-                )
+                element: withSuspense(<RolesPage />)
             },
             {
                 path: PageEndponts.REPORTS_URL,

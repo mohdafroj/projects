@@ -1,8 +1,8 @@
 import { AuthClient } from "@/lib/api-clients";
 
 
-export async function getUsers() {
-  const { data } = await AuthClient.get("/users");
+export async function getUsers(options: any) {
+  const { data } = await AuthClient.get("/users", options);
   return data;
 }
 

@@ -1,10 +1,10 @@
-from typing import Any, List
+from typing import Any, List, Optional
 from uuid import UUID
 from fastapi import APIRouter, Depends, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.session import get_db
 from app.schemas.rbac import (
-    RoleCreate, RoleUpdate, RoleResponse, 
+    RoleCreate, RoleUpdate, RoleResponse, RoleListResponse,
     PermissionCreate, PermissionUpdate, PermissionResponse, 
     AssignPermissionsRequest, AssignRolesRequest
 )
@@ -78,16 +78,24 @@ async def create_role(
     role = await rbac_service.create_role(data)
     return IResponse(success=True, message="Role created", data=role)
 
-@router.get("/roles", response_model=IResponse[List[RoleResponse]])
+@router.get("/roles", response_model=IResponse[RoleListResponse])
 async def list_roles(
-    skip: int = Query(0, ge=0),
-    limit: int = Query(100, ge=1, le=500),
     db: AsyncSession = Depends(get_db),
+    page: int = Query(1, ge=1),
+    limit: int = Query(10, ge=1, le=100),
+    search: Optional[str] = None,
+    is_active: Optional[bool] = None,
+    sort_by: str = "created_at",
+    sort_order: str = "desc",
     current_user: User = Depends(require_permission("role:manage"))
 ) -> Any:
     """List all roles with their assigned permissions."""
     rbac_service = RbacService(db)
-    roles = await rbac_service.list_roles(skip, limit)
+    skip = (page - 1) * limit
+    roles = await rbac_service.list_roles(skip=skip, limit=limit, search=search,
+        is_active=is_active,
+        sort_by=sort_by,
+        sort_order=sort_order)
     return IResponse(success=True, message="Roles retrieved", data=roles)
 
 @router.patch("/roles/{role_id}", response_model=IResponse[RoleResponse])

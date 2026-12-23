@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-
+import { PageEndponts } from "@/constants/page-endpoints";
 export default function Page404() {
     return (
         <div className="flex min-h-screen flex-col items-center justify-center">
@@ -14,7 +14,7 @@ export default function Page404() {
             </p>
 
             <Link
-                to="/"
+                to={PageEndponts.ROOT_URL}
                 className="mt-6 rounded px-5 py-2 border-1 bg-gray-200 font-semibold"
             >
                 Go to Home

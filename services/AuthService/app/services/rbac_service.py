@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.repositories.rbac_repository import RoleRepository, PermissionRepository
 from app.repositories.user_repository import UserRepository
@@ -57,7 +57,15 @@ class RbacService:
         role = await self.role_repo.create(role)
         return await self.role_repo.get_by_id(str(role.id))
 
-    async def list_roles(self, skip: int = 0, limit: int = 100) -> List[Role]:
+    async def list_roles(
+            self, 
+            skip: int = 0, 
+            limit: int = 10,
+            search: Optional[str] = None,
+            is_active: Optional[bool] = None,
+            sort_by: str = "created_at",
+            sort_order: str = "desc"
+            ) -> Role:
         return await self.role_repo.list(skip=skip, limit=limit)
 
     async def update_role(self, role_id: str, data: RoleUpdate) -> Role:

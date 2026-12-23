@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { Bell, Building2, ChevronDown, LayoutDashboard, Users, Network, ShieldCheck, ChartNoAxesCombined, Settings, LogOut, Menu } from "lucide-react";
+import { Bell, Building2, ChevronDown, LayoutDashboard, Users, UserKey, Network, ShieldCheck, ChartNoAxesCombined, Settings, LogOut, Menu } from "lucide-react";
 import { useAppSelector } from "@/app/hooks";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useState } from "react";
@@ -8,7 +8,8 @@ const navigation = [
   { label: "Overview", to: PageEndponts.DASHBOARD_URL, icon: LayoutDashboard },
   { label: "Users", to: PageEndponts.USERS_URL, icon: Users },
   { label: "Departments", to: PageEndponts.DEPARTMENTS_URL, icon: Network },
-  { label: "Roles & Permissions", to: PageEndponts.ROLES_URL, icon: ShieldCheck },
+  { label: "Roles", to: PageEndponts.ROLES_URL, icon: UserKey },
+  { label: "Permissions", to: PageEndponts.PERMISSIONS_URL, icon: ShieldCheck },
   { label: "Reports", to: PageEndponts.REPORTS_URL, icon: ChartNoAxesCombined },
   { label: "Settings", to: PageEndponts.SETTINGS_URL, icon: Settings },
 ];

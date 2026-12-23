@@ -5,6 +5,7 @@ export const PageEndponts = {
     DASHBOARD_URL: `${BASE_PATH}/dashboard`,
     USERS_URL: `${BASE_PATH}/users`,
     ROLES_URL: `${BASE_PATH}/roles`,
+    FEATURES_URL: `${BASE_PATH}/features`,
     PERMISSIONS_URL: `${BASE_PATH}/permissions`,
     DEPARTMENTS_URL: `${BASE_PATH}/departments`,
     DIVISTIONS_URL: `${BASE_PATH}/divisions`,

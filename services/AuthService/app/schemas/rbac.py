@@ -43,6 +43,11 @@ class RoleResponse(RoleBase):
     permissions: List[PermissionResponse] = []
     model_config = ConfigDict(from_attributes=True)
 
+class RoleListResponse(BaseModel):
+    items: List[RoleResponse]
+    total: int
+    skip: int
+    limit: int
 
 # --- Assignment Schemas ---
 

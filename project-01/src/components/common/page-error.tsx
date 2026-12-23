@@ -1,3 +1,4 @@
+import { PageEndponts } from "@/constants/page-endpoints";
 import { isRouteErrorResponse, useRouteError, Link } from "react-router-dom";
 
 export default function PageError() {
@@ -31,7 +32,7 @@ export default function PageError() {
             </p>
 
             <Link
-                to="/"
+                to={PageEndponts.ROOT_URL}
                 className="mt-6 rounded px-5 py-2 border-1 bg-gray-200 font-semibold"
             >
                 Go to Home
