@@ -1,7 +1,7 @@
 import uuid
 import re
 from datetime import datetime, timezone
-from sqlalchemy import Column, DateTime, Boolean, ForeignKey
+from sqlalchemy import Column, DateTime, Boolean
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import DeclarativeBase, declared_attr
 

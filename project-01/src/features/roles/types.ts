@@ -6,7 +6,7 @@ export interface Role {
   [key: string]: unknown;
 }
 
-export interface CreateRolePayload {
+export interface CreatePayload {
   name: string;
   description: string;
   is_active: boolean;

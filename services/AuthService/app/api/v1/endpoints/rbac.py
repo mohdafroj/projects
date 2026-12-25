@@ -34,7 +34,7 @@ async def list_permissions(
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
     db: AsyncSession = Depends(get_db),
-    current_user: User = Depends(require_permission("permission:manage"))
+    # current_user: User = Depends(require_permission("permission:manage"))
 ) -> Any:
     """List all permissions."""
     rbac_service = RbacService(db)

@@ -11,6 +11,7 @@ const navigation = [
   { label: "Roles", to: PageEndponts.ROLES_URL, icon: UserKey },
   { label: "Permissions", to: PageEndponts.PERMISSIONS_URL, icon: ShieldCheck },
   { label: "Reports", to: PageEndponts.REPORTS_URL, icon: ChartNoAxesCombined },
+  { label: "Projects", to: PageEndponts.PROJECTS_URL, icon: ShieldCheck },
   { label: "Settings", to: PageEndponts.SETTINGS_URL, icon: Settings },
 ];
 
@@ -22,7 +23,7 @@ export function AppLayout() {
     <div className="min-h-screen bg-slate-50">
       {mobileOpen && <button aria-label="Close navigation" className="fixed inset-0 z-30 bg-slate-950/40 lg:hidden" onClick={() => setMobileOpen(false)} />}
       <aside className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r bg-white transition-transform lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}>
-        <div className="flex h-16 items-center gap-3 border-b px-5">
+        <div className="flex h-14 items-center gap-3 border-b px-5">
           <div className="rounded-lg bg-blue-600 p-2 text-white"><Building2 size={20} /></div>
           <div><p className="font-bold tracking-tight">Enterprise ERP</p><p className="text-xs text-slate-500">Management suite</p></div>
         </div>
@@ -38,7 +39,7 @@ export function AppLayout() {
       </aside>
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b bg-white/95 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b bg-white/95 px-4 backdrop-blur sm:px-6">
           <div className="flex items-center gap-3">
             <button aria-label="Open navigation" onClick={() => setMobileOpen(true)} className="rounded-md p-2 hover:bg-slate-100 lg:hidden"><Menu size={20} /></button>
             <div className="hidden text-sm text-slate-500 sm:block">Workspace <span className="mx-2">/</span><span className="font-medium text-slate-900">Management</span></div>
@@ -55,7 +56,7 @@ export function AppLayout() {
             </div>
           </div>
         </header>
-        <main className="mx-auto max-w-[1600px] p-2"><Outlet /></main>
+        <main className="mx-auto max-w-[1600px] p-1"><Outlet /></main>
       </div>
     </div>
   );

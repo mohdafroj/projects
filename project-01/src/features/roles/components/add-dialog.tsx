@@ -32,19 +32,13 @@ import {
 import { Textarea } from "@/components/ui/textarea"
 
 import { createRole } from "../api";
-import type { Role } from "../types";
+import type { CreatePayload, Role } from "../types";
 
-interface AddRoleDialogProps {
-    onSuccess: (role: Role) => void;
+interface AddDialogProps {
+    onSuccess: (item: Role) => void;
 }
 
-interface RoleForm {
-    name: string;
-    description: string;
-    is_active: boolean;
-}
-
-const initialForm: RoleForm = {
+const initialForm: CreatePayload = {
     name: "",
     description: "",
     is_active: true,
@@ -52,9 +46,9 @@ const initialForm: RoleForm = {
 
 import { StatusItems } from "@/constants/data";
 
-export function AddRoleDialog({ onSuccess }: AddRoleDialogProps) {
+export function AddDialog({ onSuccess }: AddDialogProps) {
     const [open, setOpen] = useState(false);
-    const [form, setForm] = useState<RoleForm>(initialForm);
+    const [form, setForm] = useState<CreatePayload>(initialForm);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -85,7 +79,7 @@ export function AddRoleDialog({ onSuccess }: AddRoleDialogProps) {
                 : undefined;
             setError(
                 message ||
-                "Unable to create role. Please try again."
+                "Unable to create. Please try again."
             );
         } finally {
             setLoading(false);
@@ -98,7 +92,7 @@ export function AddRoleDialog({ onSuccess }: AddRoleDialogProps) {
                 render={
                     <Button type="button" variant={"ghost"} className="bg-green-500 text-white rounded-md">
                         <PlusIcon size={16} />
-                        Add Role
+                        Add New
                     </Button>
                 }
             />
@@ -107,7 +101,7 @@ export function AddRoleDialog({ onSuccess }: AddRoleDialogProps) {
                 <DialogHeader>
                     <DialogTitle>Add New</DialogTitle>
                     <DialogDescription>
-                        Enter information to create a role.
+                        Enter information to create.
                     </DialogDescription>
                 </DialogHeader>
 
@@ -115,9 +109,9 @@ export function AddRoleDialog({ onSuccess }: AddRoleDialogProps) {
                     <div className="max-h-[50vh] overflow-y-auto">
 
                         <Field>
-                            <FieldLabel htmlFor="role-name">Name *</FieldLabel>
+                            <FieldLabel htmlFor="item-name">Name *</FieldLabel>
                             <Input
-                                id="role-name"
+                                id="item-name"
                                 name="name"
                                 placeholder="Enter name"
                                 value={form.name}
@@ -128,7 +122,7 @@ export function AddRoleDialog({ onSuccess }: AddRoleDialogProps) {
 
                         <div className="flex flex-cols-2 gap-4 space-y-2 py-2">
                             <div className="flex gap-2 col-2 items-center">
-                                <Label htmlFor="role-is_active">Status: </Label>
+                                <Label htmlFor="item-is_active">Status: </Label>
                                 <Select items={StatusItems} defaultValue={form.is_active}>
                                     <SelectTrigger>
                                         <SelectValue />
@@ -136,7 +130,7 @@ export function AddRoleDialog({ onSuccess }: AddRoleDialogProps) {
                                     <SelectContent className="bg-white" onChange={() => handleChange}>
                                         <SelectGroup>
                                             {StatusItems.map((item) => (
-                                                <SelectItem key={`role-status${item.value}`} value={item.value}>
+                                                <SelectItem key={`item-status${item.value}`} value={item.value}>
                                                     {item.label}
                                                 </SelectItem>
                                             ))}
@@ -147,8 +141,8 @@ export function AddRoleDialog({ onSuccess }: AddRoleDialogProps) {
                             </div>
                         </div>
                         <Field>
-                            <FieldLabel htmlFor="role-description">Description</FieldLabel>
-                            <Textarea className="h-32" onChange={() => handleChange} id="role-description" defaultValue={form.description} placeholder="Type your description here." />
+                            <FieldLabel htmlFor="item-description">Description</FieldLabel>
+                            <Textarea className="h-32" onChange={() => handleChange} id="item-description" defaultValue={form.description} placeholder="Type your description here." />
                         </Field>
 
                     </div>
@@ -177,7 +171,7 @@ export function AddRoleDialog({ onSuccess }: AddRoleDialogProps) {
                                     Creating...
                                 </>
                             ) : (
-                                "Create Role"
+                                "Create"
                             )}
                         </Button>
                     </DialogFooter>

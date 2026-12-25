@@ -19,7 +19,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Change ownership of the application code to the non-root user
-RUN chown -R appuser:appgroup /app
+# RUN chown -R appuser:appgroup /app
+
+# Ensure migration directories exist and have correct ownership
+RUN mkdir -p /app/alembic/versions && \
+    chown -R appuser:appgroup /app && \
+    chmod -R u+rwX,g+rwX /app
 
 # Switch to the non-root user
 USER appuser

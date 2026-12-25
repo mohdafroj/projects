@@ -5,3 +5,9 @@ docker exec -it fastapi_app alembic revision --autogenerate -m "init"
 
 ## Apply migration
 docker exec -it fastapi_app alembic upgrade head
+
+# Create migration
+docker exec -u root -it ctr_auth alembic revision --autogenerate -m "Create Project and Project Access schema"
+
+# Apply migration
+docker exec -u root -it ctr_auth alembic upgrade head

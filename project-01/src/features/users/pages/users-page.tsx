@@ -77,7 +77,7 @@ export function UsersPage() {
         description="Manage users information."
         action={<AddUserDialog onSuccess={(user) => setUsers((current) => [user, ...current])} />}
       />
-      <Card className="overflow-hidden bg-white">
+      <div className="overflow-hidden bg-white">
         <div className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
           <div><p className="font-semibold">All users</p><p className="mt-0.5 text-xs text-slate-500">{filtered.length} records shown.</p></div>
           <div className="flex gap-2"><div className="relative w-full sm:w-72"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><Input aria-label="Search user" placeholder="Search user..." className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} /></div><Button className="bg-blue-500 text-white rounded-md" variant="outline" size="sm" onClick={() => window.alert("Add CSV export using your approved export service.")}><Download size={15} /> Export</Button></div>
@@ -147,7 +147,7 @@ export function UsersPage() {
             </div>
           </div>
         }
-      </Card >
+      </div>
     </>
   );
 }

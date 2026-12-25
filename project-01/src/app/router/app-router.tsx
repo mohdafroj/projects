@@ -41,6 +41,18 @@ const RolesPage = lazy(() =>
     }))
 );
 
+const ProjectsPage = lazy(() =>
+    import("@/features/projects/pages/projects-page").then(m => ({
+        default: m.ProjectsPage
+    }))
+);
+
+const ProjectDetailPage = lazy(() =>
+    import("@/features/projects/pages/project-detail-page").then(m => ({
+        default: m.ProjectDetailPage
+    }))
+);
+
 const PlaceholderPage = lazy(() =>
     import("@/components/common/placeholder-page").then(m => ({
         default: m.PlaceholderPage
@@ -103,6 +115,14 @@ export const router = createBrowserRouter([
             {
                 path: PageEndponts.ROLES_URL,
                 element: withSuspense(<RolesPage />)
+            },
+            {
+                path: `${PageEndponts.PROJECTS_URL}/:id/view`,
+                element: withSuspense(<ProjectDetailPage />)
+            },
+            {
+                path: PageEndponts.PROJECTS_URL,
+                element: withSuspense(<ProjectsPage />)
             },
             {
                 path: PageEndponts.REPORTS_URL,
